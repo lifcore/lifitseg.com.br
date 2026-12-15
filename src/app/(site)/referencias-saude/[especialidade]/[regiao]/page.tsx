@@ -29,9 +29,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!item) return { title: 'Especialidade não encontrada' }
   const nomeRegiao = nomeDaRegiao(regiao)
 
+  // Sem instituição catalogada, a página fica fora do Google (conteúdo vazio).
+  const resultado = await lifcoreApi.listarReferenciasSaude({ especialidade: item.busca, regiao }).catch(() => null)
+  const vazia = (resultado?.data ?? []).length === 0
+
   return {
     title: `Hospitais de referência em ${item.nome} — ${nomeRegiao}`,
     description: `Encontre hospitais e centros de referência em ${item.nome} em ${nomeRegiao}.`,
+    ...(vazia ? { robots: { index: false, follow: true } } : {}),
   }
 }
 

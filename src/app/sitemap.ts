@@ -1,8 +1,50 @@
 import type { MetadataRoute } from 'next'
 import { siteConfig } from '@/config/site'
 import { GUIAS, DATA_REVISAO_GUIAS } from '@/content/guias'
+import { REGIOES_SAUDE } from '@/config/referenciasSaude'
+import { ESPECIALIDADES_SAUDE } from '@/config/referenciasSaudeEspecialidades'
+import { lifcoreApi } from '@/services/lifcoreApi'
+import { enderecosDeConteudo } from '@/utils/mapaDoSite'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+async function slugs(promessa: Promise<any>): Promise<string[]> {
+  try {
+    const r = await promessa
+    return ((r?.data ?? []) as any[]).map((x) => x?.slug).filter(Boolean)
+  } catch {
+    return []
+  }
+}
+
+// Fichas de operadora e Referências em Saúde (15/12/2026): antes ficavam fora do sitemap.
+async function conteudo(): Promise<MetadataRoute.Sitemap> {
+  const [instituicoes, operadoras] = await Promise.all([
+    slugs(lifcoreApi.listarReferenciasSaude()),
+    slugs(lifcoreApi.listarOperadoras()),
+  ])
+  const pares = ESPECIALIDADES_SAUDE.flatMap((e) => REGIOES_SAUDE.map((r) => ({ e, r })))
+  const combinacoesComDados = (
+    await Promise.all(
+      pares.map(async ({ e, r }) => {
+        const n = (await slugs(lifcoreApi.listarReferenciasSaude({ especialidade: e.busca, regiao: r.slug }))).length
+        return n > 0 ? { especialidade: e.slug as string, regiao: r.slug as string } : null
+      }),
+    )
+  ).filter((x): x is { especialidade: string; regiao: string } => x !== null)
+
+  return enderecosDeConteudo({
+    regioes: REGIOES_SAUDE.map((r) => r.slug),
+    especialidades: ESPECIALIDADES_SAUDE.map((e) => e.slug),
+    instituicoes,
+    operadoras,
+    combinacoesComDados,
+  }).map((x) => ({
+    url: `${siteConfig.url}${x.caminho}`,
+    changeFrequency: x.frequencia,
+    priority: x.prioridade,
+  }))
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: `${siteConfig.url}/links`,
@@ -64,5 +106,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
+    ...(await conteudo()),
   ]
 }
