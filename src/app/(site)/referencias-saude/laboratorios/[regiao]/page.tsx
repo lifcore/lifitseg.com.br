@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `Laboratórios de referência — ${nome}`,
     description: `Laboratórios e centros de diagnóstico de referência em ${nome}.`,
+    alternates: { canonical: `/referencias-saude/laboratorios/${regiao}` },
   }
 }
 

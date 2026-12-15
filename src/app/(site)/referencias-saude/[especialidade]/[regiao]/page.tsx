@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `Hospitais de referência em ${item.nome} — ${nomeRegiao}`,
     description: `Encontre hospitais e centros de referência em ${item.nome} em ${nomeRegiao}.`,
+    alternates: { canonical: `/referencias-saude/${especialidade}/${regiao}` },
     ...(vazia ? { robots: { index: false, follow: true } } : {}),
   }
 }

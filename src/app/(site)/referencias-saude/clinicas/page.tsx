@@ -6,6 +6,7 @@ import { CategoriaHub } from '@/components/referencias-saude/CategoriaHub'
 export const metadata: Metadata = {
   title: 'Clínicas de referência',
   description: 'Clínicas e centros especializados privados de referência em Jundiaí, Campinas e São Paulo, organizados por região.',
+  alternates: { canonical: '/referencias-saude/clinicas' },
 }
 
 export default async function ClinicasPage() {

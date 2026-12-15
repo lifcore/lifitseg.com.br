@@ -2,6 +2,9 @@
 
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
+import { siteConfig } from '@/config/site';
+import { trilha } from '@/utils/dadosEstruturados';
+import { jsonLdSeguro } from '@/utils/fichaEmpresa';
 
 interface BreadcrumbItem {
   label: string;
@@ -15,6 +18,8 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <nav aria-label="breadcrumb" className="border-b border-white/5 bg-[#071d1f]">
+      {/* Trilha para o Google (BreadcrumbList), igual à exibida. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(trilha(siteConfig.url, items)) }} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
           <li className="flex items-center gap-2">

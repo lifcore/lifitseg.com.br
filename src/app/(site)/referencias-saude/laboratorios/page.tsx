@@ -6,6 +6,7 @@ import { CategoriaHub } from '@/components/referencias-saude/CategoriaHub'
 export const metadata: Metadata = {
   title: 'Laboratórios de referência',
   description: 'Laboratórios e centros de diagnóstico privados de referência em Jundiaí, Campinas e São Paulo, organizados por região.',
+  alternates: { canonical: '/referencias-saude/laboratorios' },
 }
 
 export default async function LaboratoriosPage() {

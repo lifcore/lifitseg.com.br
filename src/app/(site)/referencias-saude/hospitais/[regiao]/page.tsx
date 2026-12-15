@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `Hospitais de referência — ${nome}`,
     description: `Hospitais privados de referência em ${nome}.`,
+    alternates: { canonical: `/referencias-saude/hospitais/${regiao}` },
   }
 }
 

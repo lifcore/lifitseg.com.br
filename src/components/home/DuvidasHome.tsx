@@ -1,6 +1,8 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { faqPage } from '@/utils/dadosEstruturados'
+import { jsonLdSeguro } from '@/utils/fichaEmpresa'
 
 export type Duvida = { q: string; a: string; fonte?: { rotulo: string; url: string } }
 
@@ -12,6 +14,8 @@ export function DuvidasHome({ itens }: { itens: Duvida[] }) {
 
   return (
     <div className="divide-y divide-lifitseg-line border-y border-lifitseg-line">
+      {/* Perguntas e respostas para o Google (FAQPage), com o mesmo texto da página. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(faqPage(itens)) }} />
       {itens.map((d, i) => {
         const aberta = abertas.includes(i)
         return (
@@ -29,8 +33,9 @@ export function DuvidasHome({ itens }: { itens: Duvida[] }) {
                 <span aria-hidden="true" className="text-xl text-lifitseg-green">{aberta ? '−' : '+'}</span>
               </button>
             </h3>
-            {aberta && (
-              <div id={`${id}-r${i}`} role="region" aria-labelledby={`${id}-q${i}`} className="pb-5">
+            {/* A resposta fica sempre no HTML (oculta quando fechada), para o Google ler. */}
+            {(
+              <div id={`${id}-r${i}`} role="region" aria-labelledby={`${id}-q${i}`} className="pb-5" hidden={!aberta}>
                 <p className="max-w-3xl text-sm text-lifitseg-text-soft">{d.a}</p>
                 {d.fonte && (
                   <p className="mt-2 text-xs">

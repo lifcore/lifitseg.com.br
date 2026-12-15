@@ -6,6 +6,7 @@ import { CategoriaHub } from '@/components/referencias-saude/CategoriaHub'
 export const metadata: Metadata = {
   title: 'Hospitais de referência',
   description: 'Hospitais privados de referência em Jundiaí, Campinas e São Paulo, organizados por região.',
+  alternates: { canonical: '/referencias-saude/hospitais' },
 }
 
 export default async function HospitaisPage() {

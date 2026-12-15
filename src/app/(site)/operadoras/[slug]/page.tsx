@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${f.nome}: planos, rede credenciada e IDSS`,
     description: `Ficha da ${f.nome}: planos que a Lifitseg comercializa, link da rede credenciada, central de atendimento e nota no IDSS da ANS.`,
+    alternates: { canonical: `/operadoras/${slug}` },
   }
 }
 

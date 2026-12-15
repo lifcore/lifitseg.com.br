@@ -9,6 +9,7 @@ import { CtaConsultarCobertura } from '@/components/referencias-saude/CtaConsult
 export const metadata: Metadata = {
   title: 'Referências por Especialidade',
   description: 'Encontre hospitais, laboratórios e clínicas de referência organizados por especialidade médica.',
+  alternates: { canonical: '/referencias-saude/especialidades' },
 }
 
 export default function EspecialidadesPage() {
