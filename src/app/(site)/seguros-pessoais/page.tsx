@@ -12,7 +12,7 @@ import { PESSOAL } from '@/content/seguros'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/seguros-pessoais' },
-  title: { absolute: 'Seguros para você, sua família e seu patrimônio | Lifitseg' },
+  title: { absolute: 'Seguro auto, vida e residência em Jundiaí | Lifitseg' },
   description: 'Entenda seguros de auto, residência, vida, viagem e equipamentos com uma consultoria próxima e uma comparação clara das condições.',
 }
 

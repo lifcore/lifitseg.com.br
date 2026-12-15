@@ -21,7 +21,7 @@ import { fichaEmpresa, jsonLdSeguro } from '@/utils/fichaEmpresa'
 // existe (assistente do WhatsApp e registro das demandas), em representação conceitual identificada.
 
 export const metadata: Metadata = {
-  title: { absolute: 'Plano de saúde empresarial, da escolha ao cuidado diário | Lifitseg' },
+  title: { absolute: 'Plano de saúde empresarial em Jundiaí e região | Lifitseg' },
   description: siteConfig.descricao,
   alternates: { canonical: '/' },
 }

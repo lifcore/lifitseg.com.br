@@ -15,7 +15,7 @@ import { siteConfig } from '@/config/site'
 // próximos passos depois do contato. Rota e âncoras antigas (#servicos, #contato) preservadas.
 
 export const metadata: Metadata = {
-  title: 'Plano de saúde empresarial: contratar, revisar e acompanhar',
+  title: { absolute: 'Plano de saúde empresarial: cotação e gestão | Lifitseg' },
   description:
     'Critérios para contratar, revisar e acompanhar o plano de saúde empresarial: comparação, renovação, gestão operacional, apoio ao beneficiário e indicadores, conforme o serviço contratado.',
   alternates: { canonical: '/beneficios-corporativos' },

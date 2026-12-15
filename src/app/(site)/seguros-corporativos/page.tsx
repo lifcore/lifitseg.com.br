@@ -11,7 +11,7 @@ import { CORPORATIVO } from '@/content/seguros'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/seguros-corporativos' },
-  title: { absolute: 'Seguros corporativos e análise de riscos | Lifitseg' },
+  title: { absolute: 'Seguro empresarial, de frota e RCTR-C em Jundiaí | Lifitseg' },
   description: 'Consultoria em seguros para patrimônio, responsabilidades, transporte e frota. Entenda critérios de contratação, renovação e acompanhamento.',
 }
 

@@ -16,7 +16,7 @@ import { siteConfig } from '@/config/site'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/sobre-e-conhecimento' },
-  title: { absolute: 'Sobre a Lifitseg | Consultoria em benefícios e seguros' },
+  title: { absolute: 'Corretora de seguros e planos de saúde em Jundiaí | Lifitseg' },
   description: SOBRE.texto,
 }
 
