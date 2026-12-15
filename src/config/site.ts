@@ -23,13 +23,13 @@ export const siteConfig = {
   },
 
   endereco: {
-    linha1: 'Rua Bom J. de Pirapora, 1018 - Andar 2',
+    linha1: 'Rua Bom Jesus de Pirapora, 1018 - Sala 01',
     bairro: 'Jardim Petrópolis',
     cidade: 'Jundiaí',
     uf: 'SP',
     cep: '13207-605',
     completo:
-      'Rua Bom J. de Pirapora, 1018 - Andar 2 - Jardim Petrópolis, Jundiaí/SP - CEP 13207-605',
+      'Rua Bom Jesus de Pirapora, 1018 - Sala 01 - Jardim Petrópolis, Jundiaí/SP - CEP 13207-605',
   },
 
   juridico: {
