@@ -70,6 +70,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     {
+      url: `${siteConfig.url}/plano-de-saude-empresarial-jundiai`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${siteConfig.url}/seguros-corporativos`,
       lastModified: new Date(),
       changeFrequency: 'monthly',

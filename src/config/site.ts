@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: 'Planos de saúde empresariais',
   // Home v3 do Chat (M-21): conhecimento técnico para a decisão empresarial.
   descricao:
-    'Conhecimento técnico para compreender alternativas, contratar e planejar a gestão do plano de saúde empresarial da sua empresa.',
+    'Corretora especializada em plano de saúde empresarial, com sede em Jundiaí e atendimento em todo o Brasil: comparamos operadoras, rede e coparticipação para MEI e empresas e acompanhamos o contrato.',
   descricaoCurta: 'Conhecimento técnico em planos de saúde empresariais.',
 
   url: 'https://www.lifitseg.com.br',

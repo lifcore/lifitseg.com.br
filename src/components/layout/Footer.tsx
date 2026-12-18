@@ -10,6 +10,7 @@ import { LinkWhatsApp } from '@/components/common/LinkWhatsApp'
 // (fonte única), navegação completa, redes e acesso real às preferências de cookies (D-30).
 const NAVEGACAO = [
   { label: 'Plano empresarial', href: '/beneficios-corporativos' },
+  { label: 'Plano empresarial em Jundiaí', href: '/plano-de-saude-empresarial-jundiai' },
   { label: 'Seguros corporativos', href: '/seguros-corporativos' },
   { label: 'Seguros pessoais', href: '/seguros-pessoais' },
   { label: 'Referências em saúde', href: '/referencias-saude' },

@@ -26,7 +26,7 @@ export type Segmento = {
   formulario: { titulo: string; texto: string; objetivos: OpcaoObjetivo[]; mensagemSucesso: string; mostrarMesRenovacao?: boolean; semCnpj?: string }
 }
 
-export const SEGMENTOS: Record<'mei' | 'pme' | 'rh', Segmento> = {
+export const SEGMENTOS: Record<'mei' | 'pme' | 'rh' | 'jundiai', Segmento> = {
   mei: {
     rota: '/empresas/mei',
     pontoEntrada: 'empresas-mei',
@@ -175,6 +175,53 @@ export const SEGMENTOS: Record<'mei' | 'pme' | 'rh', Segmento> = {
       ],
       mensagemSucesso: 'Vamos conferir as informações e falar com você. Se já tiver plano, vá separando o contrato e os últimos reajustes; pedimos por canal adequado, nunca por esta página.',
       mostrarMesRenovacao: true,
+    },
+  },
+  // 18/12/2026: página local para a busca "corretora de plano de saúde empresarial em Jundiaí" (lote 2 de SEO,
+  // aprovado por Raphael). Sem preço, sem promessa e sem afirmar cobertura de hospital: a rede é conferida por produto.
+  jundiai: {
+    rota: '/plano-de-saude-empresarial-jundiai',
+    pontoEntrada: 'jundiai-empresarial',
+    meta: {
+      titulo: 'Corretora de plano de saúde empresarial em Jundiaí e região',
+      descricao: 'Corretora especializada em plano de saúde empresarial em Jundiaí, Várzea Paulista, Campo Limpo, Itupeva, Louveira e região: comparamos rede, coparticipação e regras das operadoras para MEI e empresas.',
+    },
+    eyebrow: 'Jundiaí e região',
+    titulo: 'Plano de saúde empresarial em Jundiaí,',
+    destaque: 'com corretora da cidade.',
+    intro: 'A Lifitseg tem sede em Jundiaí e atende MEI, pequenas e médias empresas da cidade e da região. Comparamos as operadoras que atendem aqui, conferimos os hospitais e laboratórios que a sua equipe usa e acompanhamos o plano depois da contratação.',
+    cta: 'Quero comparar planos para minha empresa',
+    tituloCriterios: 'O que muda o plano em Jundiaí.',
+    criterios: [
+      { titulo: 'Rede na cidade', texto: 'Na mesma operadora, um hospital de Jundiaí pode entrar em um produto e ficar fora de outro. Conferimos a rede produto a produto.' },
+      { titulo: 'Regional ou nacional', texto: 'Produto regional costuma custar menos. Quem trabalha em São Paulo, Campinas ou viaja pode precisar de abrangência maior.' },
+      { titulo: 'Operadoras da região', texto: 'Unimed Jundiaí, Sobam, Hapvida NotreDame, Plena, Amil, Bradesco Saúde, SulAmérica, Porto Saúde e outras: cada uma com regras de entrada e rede diferentes.' },
+    ],
+    entrega: {
+      titulo: 'Como trabalhamos.',
+      itens: [
+        { rotulo: 'ESTUDO', titulo: 'Comparação das opções', texto: 'Rede, coparticipação, carências e valor de cada opção, a partir das idades e da cidade de cada pessoa.' },
+        { rotulo: 'JÁ TEM PLANO', titulo: 'Revisão do contrato', texto: 'Manter, negociar ou trocar. Antes de qualquer troca, conferimos a rede e a transição.' },
+        { rotulo: 'DEPOIS', titulo: 'Acompanhamento perto de você', texto: 'Implantação, inclusões, exclusões e renovação, com atendimento de quem está na cidade.' },
+      ],
+    },
+    duvidas: [
+      { q: 'Quais operadoras atendem empresas em Jundiaí?', a: 'As principais operadoras do país e as regionais, como Unimed Jundiaí, Sobam, Hapvida NotreDame e Plena. A escolha depende da rede que a equipe usa, do tamanho da empresa e do orçamento.' },
+      { q: 'Qual o melhor plano de saúde empresarial em Jundiaí?', a: 'Não existe um melhor para todos. Depende dos hospitais que a equipe usa, de onde as pessoas moram e trabalham e de quanto a empresa quer investir. A comparação mostra isso lado a lado.' },
+      { q: 'Atendem Várzea Paulista, Campo Limpo, Itupeva e Louveira?', a: 'Sim. Atendemos toda a região de Jundiaí e empresas em todo o Brasil. A cidade de cada pessoa entra na comparação, porque muda a rede e o preço.' },
+      { q: 'MEI de Jundiaí pode contratar plano empresarial?', a: 'Pode, depois de seis meses de atividade comprovada. Explicamos quem pode ser incluído e comparamos as opções.', fonte: { rotulo: 'ANS — Empresário individual', url: ANS_EMPRESARIO_INDIVIDUAL } },
+      { q: 'Tem carência?', a: 'Com menos de 30 beneficiários, pode haver carência se o contrato previr. Com 30 ou mais, quem entra no prazo previsto fica dispensado. Conferimos o caso.', fonte: { rotulo: 'ANS — Carência', url: ANS_CARENCIA } },
+      { q: 'Quanto custa?', a: 'O valor muda com a idade de cada pessoa, a cidade, a acomodação, a coparticipação e o produto. Com a lista de idades, montamos a comparação com o valor de cada opção.' },
+    ],
+    formulario: {
+      titulo: 'Peça a comparação',
+      texto: 'Primeira contratação ou plano em vigor: um consultor de Jundiaí retorna pelo canal que você indicar.',
+      objetivos: [
+        { valor: 'primeira_contratacao', rotulo: 'Vou contratar o primeiro plano' },
+        { valor: 'revisao_beneficio', rotulo: 'Já tenho plano e quero comparar' },
+        { valor: 'outro', rotulo: 'Outro assunto' },
+      ],
+      mensagemSucesso: 'Vamos conferir as informações e falar com você para entender o momento da empresa antes de montar a comparação.',
     },
   },
 }
