@@ -37,7 +37,8 @@ export function fichaEmpresa(c: Config) {
       postalCode: c.endereco.cep,
       addressCountry: 'BR',
     },
-    areaServed: { '@type': 'State', name: 'São Paulo' },
+    // Venda em todo o Brasil (decisão de Raphael); a sede continua em Jundiaí (address).
+    areaServed: { '@type': 'Country', name: 'Brasil' },
     openingHoursSpecification: [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:30' },
     ],

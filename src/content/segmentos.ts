@@ -107,6 +107,13 @@ export const SEGMENTOS: Record<'mei' | 'pme' | 'rh', Segmento> = {
       { q: 'Todo funcionário precisa entrar?', a: 'Depende da modalidade do contrato e do produto. Explicamos as opções e o efeito de cada uma na proposta.' },
       { q: 'Comparar obriga a trocar?', a: 'Não. A análise pode recomendar manter o contrato atual. Uma troca exige atenção à rede, à aceitação e às carências.' },
       { q: 'Tem carência?', a: 'Com menos de 30 beneficiários, pode haver carência se o contrato previr. Com 30 ou mais, quem entra no prazo previsto fica dispensado. Conferimos o caso.', fonte: { rotulo: 'ANS — Carência', url: ANS_CARENCIA } },
+      // 18/12/2026: perguntas que as pessoas fazem ao Google sobre plano empresarial (lote 1 de SEO, para aprovação de Raphael).
+      { q: 'A partir de quantas pessoas a empresa pode contratar?', a: 'Depende do produto. Há opções para empresas a partir de duas vidas e, para o MEI, produtos que aceitam o próprio titular. Conferimos o que cada operadora aceita para o tamanho da sua empresa.' },
+      { q: 'Quanto custa um plano de saúde empresarial?', a: 'O valor muda com a idade de cada pessoa, a cidade, a acomodação, a coparticipação e o produto. Tabela de preço sem esses dados engana. Com a lista de idades e a cidade, montamos a comparação com o valor de cada opção.' },
+      { q: 'Enfermaria ou apartamento?', a: 'A diferença principal está na internação: quarto coletivo ou individual. Em alguns produtos, certos hospitais só atendem no apartamento. Mostramos essa diferença e o valor de cada uma para a empresa decidir.' },
+      { q: 'Coparticipação compensa?', a: 'Reduz a mensalidade e cobra uma parte quando a pessoa usa. Compensa quando a equipe usa pouco e o limite de cobrança é claro. Explicamos os itens cobrados e os tetos antes da escolha.' },
+      { q: 'Rede em Jundiaí ou nacional?', a: 'Depende de onde a equipe mora, trabalha e viaja. Rede local costuma custar menos; rede nacional atende quem circula. Conferimos hospitais e laboratórios que a equipe usa em cada produto.' },
+      { q: 'Vocês atendem empresas fora de Jundiaí?', a: 'Sim. A sede é em Jundiaí e atendemos empresas em todo o Brasil. A cidade de cada pessoa entra na comparação, porque muda a rede e o preço.' },
     ],
     formulario: {
       titulo: 'Peça a comparação',
