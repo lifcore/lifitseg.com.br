@@ -8,7 +8,7 @@ import type { Segmento } from '@/content/segmentos'
 // Página por segmento empresarial (MEI, PME, RH), destino das campanhas aprovadas no Lifcore. Mesmo visual premium
 // das páginas publicadas. Uma ideia por seção e um CTA principal (o formulário). CNPJ obrigatório (D-17: página de
 // anúncio). A origem e o ponto de entrada vão ao Connect, que liga o contato ao resultado por campanha.
-export function PaginaSegmento({ s }: { s: Segmento }) {
+export function PaginaSegmento({ s, extra }: { s: Segmento; extra?: React.ReactNode }) {
   const { contato } = siteConfig
   const p = s.pontoEntrada
   return (
@@ -49,6 +49,8 @@ export function PaginaSegmento({ s }: { s: Segmento }) {
           )}
         </div>
       </section>
+
+      {extra}
 
       <section className="sec pm-off" aria-labelledby={`entrega-${p}`}>
         <div className="wrap">

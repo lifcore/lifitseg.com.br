@@ -10,6 +10,7 @@ import Breadcrumb from '@/components/common/Breadcrumb'
 import { lifcoreApi } from '@/services/lifcoreApi'
 import { faixaIdss, slugDaFicha, type FichaOperadora } from '@/config/fichaOperadora'
 import { OPERADORAS } from '@/config/operadoras'
+import { AVISO_PRECO, PERFIL_REFERENCIA, TABELA_EM, precoDaFicha, reais } from '@/content/precosReferencia'
 
 /** Logo local do site para a ficha (public/seguradoras). */
 function logoDaFicha(slug: string): string | null {
@@ -56,6 +57,7 @@ export default async function FichaOperadoraPage({ params }: PageProps) {
   if (!f) notFound()
 
   const logo = logoDaFicha(f.slug)
+  const ref = precoDaFicha(f.slug)
   const precos = linkWhatsApp(`Olá! Vim pelo site da Lifitseg e quero ver os preços dos planos da ${f.nome}.`)
   const nota = f.idss ? f.idss.nota.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null
 
@@ -118,6 +120,17 @@ export default async function FichaOperadoraPage({ params }: PageProps) {
             </div>
 
             <aside className="lg:sticky lg:top-28">
+              {ref && (
+                <div className="mb-6 rounded-2xl border border-lifitseg-dark/10 bg-lifitseg-paper p-6">
+                  <Rotulo>Valor de referência</Rotulo>
+                  <p className="text-sm text-lifitseg-dark/70">A partir de</p>
+                  <p className="text-3xl font-black text-lifitseg-dark">{reais(ref.porPessoa)}</p>
+                  <p className="mt-1 text-sm text-lifitseg-dark/70">por pessoa, por mês · {ref.produto} · coparticipação {ref.coparticipacao.toLowerCase()}{ref.comIof ? ' · com IOF' : ''}</p>
+                  <p className="mt-3 text-xs leading-relaxed text-lifitseg-dark/55">
+                    Perfil: {PERFIL_REFERENCIA.descricao}. Tabela de {TABELA_EM}. {AVISO_PRECO}
+                  </p>
+                </div>
+              )}
               <div className="rounded-3xl border border-primary/20 bg-lifitseg-dark p-7 shadow-lg">
                 <h2 className="mb-2 text-xl font-bold leading-snug text-lifitseg-offwhite">Quer ver os preços?</h2>
                 <p className="mb-6 text-sm leading-relaxed text-lifitseg-offwhite/70">

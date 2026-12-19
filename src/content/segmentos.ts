@@ -1,9 +1,12 @@
 // Páginas por segmento empresarial (/empresas/mei, /empresas/pme, /empresas/rh). Textos aprovados por Raphael em
 // 18/11/2026 (direcionamento do Claude sobre o do Chief). Anúncio de saúde é sempre empresarial; as páginas não trazem
-// preço, percentual de economia, depoimento ou regra de operadora específica. Regras da ANS conferidas em 18/11/2026
+// preço (desde 19/12/2026 a página de Jundiaí traz valores de referência, content/precosReferencia.ts), percentual de economia, depoimento ou regra de operadora específica. Regras da ANS conferidas em 18/11/2026
 // (empresário individual, atualizada em 07/10/2026; reajuste de planos coletivos). Conferir de novo ao mudar o texto.
 import type { Duvida } from '@/components/home/DuvidasHome'
 import type { OpcaoObjetivo } from '@/components/forms/FormularioEmpresarial'
+import { PRECOS_REFERENCIA, reais } from '@/content/precosReferencia'
+
+const MENOR_REFERENCIA = reais(Math.min(...PRECOS_REFERENCIA.map((p) => p.porPessoa)))
 
 const ANS_EMPRESARIO_INDIVIDUAL = 'https://www.gov.br/ans/pt-br/assuntos/contratacao-e-troca-de-plano/dicas-de-como-escolher-um-plano-de-saude-1/formas-de-contratacao-de-planos-de-saude-1/planos-coletivos-empresariais-contratados-por-empresario-individual'
 const ANS_CARENCIA = 'https://www.gov.br/ans/pt-br/assuntos/consumidor/carencia'
@@ -62,7 +65,7 @@ export const SEGMENTOS: Record<'mei' | 'pme' | 'rh' | 'jundiai', Segmento> = {
       { q: 'Posso conversar antes dos seis meses?', a: 'Pode. Levantamos o seu perfil e preparamos a contratação para quando o CNPJ estiver apto. Valores e aceitação não ficam reservados por essa conversa.' },
       { q: 'Preciso ter empregado?', a: 'Depende do produto. Conferimos quem você pretende incluir antes de apresentar uma proposta compatível.' },
       { q: 'Quem da família pode entrar?', a: 'A ANS prevê cônjuge ou companheiro e parentes até o 3º grau consanguíneo e até o 2º por afinidade. Cada produto define o que aceita, e os documentos são conferidos.', fonte: { rotulo: 'ANS — Empresário individual', url: ANS_EMPRESARIO_INDIVIDUAL } },
-      { q: 'Por que não há preço nesta página?', a: 'Idade, cidade, composição e produto mudam a conta. Preferimos mostrar a opção certa para o seu caso, com as condições explicadas.' },
+      { q: 'Quanto custa?', a: 'Idade, cidade, composição e produto mudam a conta. Na página de plano empresarial em Jundiaí há valores de referência por operadora para um perfil padrão; para o seu MEI, montamos a comparação com as idades de quem vai entrar.' },
     ],
     formulario: {
       titulo: 'Conte sobre o seu MEI',
@@ -109,7 +112,7 @@ export const SEGMENTOS: Record<'mei' | 'pme' | 'rh' | 'jundiai', Segmento> = {
       { q: 'Tem carência?', a: 'Com menos de 30 beneficiários, pode haver carência se o contrato previr. Com 30 ou mais, quem entra no prazo previsto fica dispensado. Conferimos o caso.', fonte: { rotulo: 'ANS — Carência', url: ANS_CARENCIA } },
       // 18/12/2026: perguntas que as pessoas fazem ao Google sobre plano empresarial (lote 1 de SEO, para aprovação de Raphael).
       { q: 'A partir de quantas pessoas a empresa pode contratar?', a: 'Depende do produto. Há opções para empresas a partir de duas vidas e, para o MEI, produtos que aceitam o próprio titular. Conferimos o que cada operadora aceita para o tamanho da sua empresa.' },
-      { q: 'Quanto custa um plano de saúde empresarial?', a: 'O valor muda com a idade de cada pessoa, a cidade, a acomodação, a coparticipação e o produto. Tabela de preço sem esses dados engana. Com a lista de idades e a cidade, montamos a comparação com o valor de cada opção.' },
+      { q: 'Quanto custa um plano de saúde empresarial?', a: 'O valor muda com a idade de cada pessoa, a cidade, a acomodação, a coparticipação e o produto. Na página de plano empresarial em Jundiaí há valores de referência por operadora para um perfil padrão. Com a lista de idades e a cidade, montamos a comparação com o valor de cada opção para a sua empresa.' },
       { q: 'Enfermaria ou apartamento?', a: 'A diferença principal está na internação: quarto coletivo ou individual. Em alguns produtos, certos hospitais só atendem no apartamento. Mostramos essa diferença e o valor de cada uma para a empresa decidir.' },
       { q: 'Coparticipação compensa?', a: 'Reduz a mensalidade e cobra uma parte quando a pessoa usa. Compensa quando a equipe usa pouco e o limite de cobrança é claro. Explicamos os itens cobrados e os tetos antes da escolha.' },
       { q: 'Rede em Jundiaí ou nacional?', a: 'Depende de onde a equipe mora, trabalha e viaja. Rede local costuma custar menos; rede nacional atende quem circula. Conferimos hospitais e laboratórios que a equipe usa em cada produto.' },
@@ -211,7 +214,7 @@ export const SEGMENTOS: Record<'mei' | 'pme' | 'rh' | 'jundiai', Segmento> = {
       { q: 'Atendem Várzea Paulista, Campo Limpo, Itupeva e Louveira?', a: 'Sim. Atendemos toda a região de Jundiaí e empresas em todo o Brasil. A cidade de cada pessoa entra na comparação, porque muda a rede e o preço.' },
       { q: 'MEI de Jundiaí pode contratar plano empresarial?', a: 'Pode, depois de seis meses de atividade comprovada. Explicamos quem pode ser incluído e comparamos as opções.', fonte: { rotulo: 'ANS — Empresário individual', url: ANS_EMPRESARIO_INDIVIDUAL } },
       { q: 'Tem carência?', a: 'Com menos de 30 beneficiários, pode haver carência se o contrato previr. Com 30 ou mais, quem entra no prazo previsto fica dispensado. Conferimos o caso.', fonte: { rotulo: 'ANS — Carência', url: ANS_CARENCIA } },
-      { q: 'Quanto custa?', a: 'O valor muda com a idade de cada pessoa, a cidade, a acomodação, a coparticipação e o produto. Com a lista de idades, montamos a comparação com o valor de cada opção.' },
+      { q: 'Quanto custa?', a: `Para 3 pessoas de 30 anos em enfermaria, os valores de tabela começam em ${MENOR_REFERENCIA} por pessoa por mês, conforme a operadora e o produto (veja a tabela nesta página). O valor muda com a idade de cada pessoa, a acomodação e a coparticipação. Com a lista de idades, montamos a comparação da sua empresa.` },
     ],
     formulario: {
       titulo: 'Peça a comparação',
