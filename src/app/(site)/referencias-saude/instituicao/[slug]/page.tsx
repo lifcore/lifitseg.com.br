@@ -20,8 +20,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const resultado = await lifcoreApi.listarReferenciasSaude({ slug })
-  const inst = resultado?.data
+  const inst = await lifcoreApi.buscarInstituicao(slug)
   if (!inst) return { title: 'Referência não encontrada' }
 
   return {
@@ -53,8 +52,7 @@ function ChipsLista({ itens }: { itens: string[] }) {
 
 export default async function InstituicaoSaudePage({ params }: PageProps) {
   const { slug } = await params
-  const resultado = await lifcoreApi.listarReferenciasSaude({ slug })
-  const inst = resultado?.data
+  const inst = await lifcoreApi.buscarInstituicao(slug)
 
   if (!inst) {
     notFound()

@@ -92,7 +92,10 @@ const realAdapterGet = async (endpoint, params) => {
 
   if (!response.ok) {
     const errorBody = await response.json().catch(() => ({}))
-    throw new Error(errorBody.message || `Erro de comunicação com o servidor: ${response.status}`)
+    const erro = new Error(errorBody.message || `Erro de comunicação com o servidor: ${response.status}`)
+    // 20/12/2026: o status segue no erro para a página distinguir "não existe" (404) de falha do servidor.
+    erro.status = response.status
+    throw erro
   }
 
   return await response.json()
@@ -191,6 +194,20 @@ export const lifcoreApi = {
     if (especialidade) params.especialidade = especialidade
     if (patologia) params.patologia = patologia
     return getFromFunction('listar-referencias-saude', params)
+  },
+
+  /**
+   * Uma instituição pelo slug; null quando não existe (404). Antes, o 404 virava erro 500 na página e o Google
+   * marcava o site com "Erro no servidor (5xx)" (Search Console, 20/12/2026).
+   */
+  async buscarInstituicao(slug) {
+    try {
+      const r = await getFromFunction('listar-referencias-saude', { slug })
+      return r?.data ?? null
+    } catch (e) {
+      if (e?.status === 404) return null
+      throw e
+    }
   },
 
   /** Ficha das operadoras (15/11/2026): mesma function pública, parâmetro `operadoras`. */
