@@ -13,6 +13,7 @@ const NAVEGACAO = [
   { label: 'Plano empresarial em Jundiaí', href: '/plano-de-saude-empresarial-jundiai' },
   { label: 'Seguros corporativos', href: '/seguros-corporativos' },
   { label: 'Seguros pessoais', href: '/seguros-pessoais' },
+  { label: 'Comparar operadoras', href: '/comparar' },
   { label: 'Referências em saúde', href: '/referencias-saude' },
   { label: 'Guias', href: '/conhecimento' },
   { label: 'A Lifitseg', href: '/sobre-e-conhecimento#sobre' },

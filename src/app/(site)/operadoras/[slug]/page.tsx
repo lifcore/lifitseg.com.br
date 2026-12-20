@@ -10,6 +10,7 @@ import Breadcrumb from '@/components/common/Breadcrumb'
 import { lifcoreApi } from '@/services/lifcoreApi'
 import { faixaIdss, slugDaFicha, type FichaOperadora } from '@/config/fichaOperadora'
 import { OPERADORAS } from '@/config/operadoras'
+import { comparacoesDa } from '@/content/comparacoes'
 import { AVISO_PRECO, PERFIL_REFERENCIA, TABELA_EM, precoDaFicha, reais } from '@/content/precosReferencia'
 
 /** Logo local do site para a ficha (public/seguradoras). */
@@ -58,6 +59,7 @@ export default async function FichaOperadoraPage({ params }: PageProps) {
 
   const logo = logoDaFicha(f.slug)
   const ref = precoDaFicha(f.slug)
+  const comparacoes = comparacoesDa(f.slug)
   const precos = linkWhatsApp(`Olá! Vim pelo site da Lifitseg e quero ver os preços dos planos da ${f.nome}.`)
   const nota = f.idss ? f.idss.nota.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null
 
@@ -111,6 +113,20 @@ export default async function FichaOperadoraPage({ params }: PageProps) {
                       )}
                     </div>
                   ))}
+                </div>
+              )}
+              {comparacoes.length > 0 && (
+                <div className="mb-8">
+                  <Rotulo>Compare com outras operadoras</Rotulo>
+                  <ul className="flex flex-wrap gap-2">
+                    {comparacoes.map((c) => (
+                      <li key={c.slug}>
+                        <a href={`/comparar/${c.slug}`} className="inline-block rounded-full border border-lifitseg-dark/15 px-3 py-1 text-sm text-lifitseg-dark hover:border-primary">
+                          {f.nome} ou {c.outra}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
               <p className="text-xs leading-relaxed text-lifitseg-dark/50">

@@ -5,6 +5,7 @@ import { REGIOES_SAUDE } from '@/config/referenciasSaude'
 import { ESPECIALIDADES_SAUDE } from '@/config/referenciasSaudeEspecialidades'
 import { lifcoreApi } from '@/services/lifcoreApi'
 import { enderecosDeConteudo } from '@/utils/mapaDoSite'
+import { pares } from '@/content/comparacoes'
 
 async function slugs(promessa: Promise<any>): Promise<string[]> {
   try {
@@ -75,6 +76,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    {
+      url: `${siteConfig.url}/comparar`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    ...pares().map((p) => ({
+      url: `${siteConfig.url}/comparar/${p.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     {
       url: `${siteConfig.url}/seguros-corporativos`,
       lastModified: new Date(),
