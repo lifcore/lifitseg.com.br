@@ -1,19 +1,27 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { PRECOS_REFERENCIA, TABELA_EM, precoDaFicha, reais } from '../content/precosReferencia.ts'
+import { OPERADORAS_REFERENCIA, dataBR, legendaTabelas, normalizarPrecos, reais } from '../content/precosReferencia.ts'
 
-test('preço de referência: sem plano só de internação, valores positivos e uma linha por operadora', () => {
-  assert.ok(PRECOS_REFERENCIA.length >= 6)
-  for (const p of PRECOS_REFERENCIA) {
-    assert.ok(!/hospitalar/i.test(p.produto), `${p.produto} é hospitalar`)
-    assert.ok(p.porPessoa > 50 && p.porPessoa < 3000, `${p.operadora}: ${p.porPessoa}`)
-  }
-  assert.equal(new Set(PRECOS_REFERENCIA.map((p) => p.slugFicha)).size, PRECOS_REFERENCIA.length)
-  assert.match(TABELA_EM, /^\d{2}\/\d{2}\/\d{4}$/)
+const linha = (o: Record<string, unknown>) => ({ slugFicha: 'amil', produto: 'Amil Bronze SP', coparticipacao: 'Completa', porPessoa: 177.19, comIof: false, tabelaEm: '2026-12-08', ...o })
+
+test('preço do banco: aceita linha válida, ordena e usa o nome do site', () => {
+  const r = normalizarPrecos([linha({ slugFicha: 'bradesco', porPessoa: '403.24', comIof: true }), linha({})])
+  assert.deepEqual(r.map((p) => p.operadora), ['Amil', 'Bradesco Saúde'])
+  assert.equal(r[1].porPessoa, 403.24)
+  assert.equal(r[1].comIof, true)
 })
 
-test('preço de referência: busca pela ficha e formato em reais', () => {
-  assert.equal(precoDaFicha('amil')?.operadora, 'Amil')
-  assert.equal(precoDaFicha('nao-existe'), null)
+test('preço do banco: descarta operadora fora da lista, valor zerado, sem data ou sem produto', () => {
+  assert.equal(normalizarPrecos([linha({ slugFicha: 'outra' }), linha({ porPessoa: 0 }), linha({ tabelaEm: null }), linha({ produto: '' })]).length, 0)
+  assert.deepEqual(normalizarPrecos(null), [])
+  assert.deepEqual(normalizarPrecos({ erro: 1 }), [])
+})
+
+test('preço do banco: legenda das tabelas, data e reais', () => {
+  const r = normalizarPrecos([linha({}), linha({ slugFicha: 'sobam', tabelaEm: '2026-12-01' })])
+  assert.equal(legendaTabelas(r), 'Tabelas de 01/12/2026 a 08/12/2026')
+  assert.equal(legendaTabelas(r.slice(0, 1)), `Tabela de ${dataBR(r[0].tabelaEm)}`)
+  assert.equal(legendaTabelas([]), '')
   assert.match(reais(129.1), /129,10/)
+  assert.equal(new Set(OPERADORAS_REFERENCIA.map((o) => o.slugFicha)).size, OPERADORAS_REFERENCIA.length)
 })

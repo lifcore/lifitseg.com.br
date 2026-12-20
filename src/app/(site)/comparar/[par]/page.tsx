@@ -7,7 +7,8 @@ import { DuvidasHome } from '@/components/home/DuvidasHome'
 import { lifcoreApi } from '@/services/lifcoreApi'
 import type { FichaOperadora } from '@/config/fichaOperadora'
 import { pares, parPorSlug, tipoEmpresa } from '@/content/comparacoes'
-import { AVISO_PRECO, PERFIL_REFERENCIA, TABELA_EM, reais } from '@/content/precosReferencia'
+import { AVISO_PRECO, PERFIL_REFERENCIA, legendaTabelas, reais } from '@/content/precosReferencia'
+import { carregarPrecos } from '@/services/precosReferencia'
 import { linkWhatsApp } from '@/utils/whatsapp'
 
 type PageProps = { params: Promise<{ par: string }> }
@@ -48,15 +49,19 @@ export default async function ComparacaoPage({ params }: PageProps) {
   const todas = await fichas()
   const fa = todas.find((f) => f.slug === p.a.slugFicha)
   const fb = todas.find((f) => f.slug === p.b.slugFicha)
-  const [maisBarata, outra] = p.a.porPessoa <= p.b.porPessoa ? [p.a, p.b] : [p.b, p.a]
+  // Preço lido do banco do Lifcore na hora de montar (renova a cada hora); sem preço válido, "Consulte".
+  const precos = await carregarPrecos()
+  const pa = precos.find((x) => x.slugFicha === p.a.slugFicha) ?? null
+  const pb = precos.find((x) => x.slugFicha === p.b.slugFicha) ?? null
+  const comPreco = [pa, pb].filter((x): x is NonNullable<typeof x> => !!x)
   const nA = fa?.idss?.nota ?? null
   const nB = fb?.idss?.nota ?? null
 
   const linhas: { rotulo: string; a: React.ReactNode; b: React.ReactNode }[] = [
-    { rotulo: 'Valor de referência, por pessoa', a: reais(p.a.porPessoa), b: reais(p.b.porPessoa) },
-    { rotulo: 'Plano de referência', a: p.a.produto, b: p.b.produto },
-    { rotulo: 'Coparticipação', a: p.a.coparticipacao, b: p.b.coparticipacao },
-    { rotulo: 'Tipo de empresa', a: tipoEmpresa(p.a), b: tipoEmpresa(p.b) },
+    { rotulo: 'Valor de referência, por pessoa', a: pa ? reais(pa.porPessoa) : 'Consulte', b: pb ? reais(pb.porPessoa) : 'Consulte' },
+    { rotulo: 'Plano de referência', a: pa?.produto ?? 'Consulte', b: pb?.produto ?? 'Consulte' },
+    { rotulo: 'Coparticipação', a: pa?.coparticipacao ?? '—', b: pb?.coparticipacao ?? '—' },
+    { rotulo: 'Tipo de empresa', a: tipoEmpresa(pa), b: tipoEmpresa(pb) },
     { rotulo: 'Nota na ANS (IDSS, de 0 a 1)', a: nota(fa), b: nota(fb) },
     {
       rotulo: 'Rede credenciada',
@@ -68,7 +73,13 @@ export default async function ComparacaoPage({ params }: PageProps) {
   const duvidas = [
     {
       q: `Qual é mais barato, ${p.a.operadora} ou ${p.b.operadora}?`,
-      a: `No perfil de referência (${PERFIL_REFERENCIA.descricao}), a ${maisBarata.operadora} começa em ${reais(maisBarata.porPessoa)} por pessoa e a ${outra.operadora} em ${reais(outra.porPessoa)}, pela tabela de ${TABELA_EM}. Com outras idades, cidade ou acomodação, a ordem pode mudar.`,
+      a:
+        pa && pb
+          ? (() => {
+              const [m, o] = pa.porPessoa <= pb.porPessoa ? [pa, pb] : [pb, pa]
+              return `No perfil de referência (${PERFIL_REFERENCIA.descricao}), a ${m.operadora} começa em ${reais(m.porPessoa)} por pessoa e a ${o.operadora} em ${reais(o.porPessoa)}, pelas tabelas atuais das operadoras. Com outras idades, cidade ou acomodação, a ordem pode mudar.`
+            })()
+          : 'Depende das idades, da cidade e da acomodação. Com a lista de idades da sua equipe, comparamos as duas pelas tabelas atuais.',
     },
     {
       q: `Qual tem a melhor nota na ANS?`,
@@ -127,7 +138,7 @@ export default async function ComparacaoPage({ params }: PageProps) {
             </table>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-lifitseg-dark/55">
-            Valor a partir de, por pessoa, por mês: {PERFIL_REFERENCIA.descricao}. Tabela de {TABELA_EM}. {AVISO_PRECO} IDSS: Índice de
+            Valor a partir de, por pessoa, por mês: {PERFIL_REFERENCIA.descricao}.{comPreco.length ? ` ${legendaTabelas(comPreco)}.` : ''} {AVISO_PRECO} IDSS: Índice de
             Desempenho da Saúde Suplementar, publicado pela ANS. A Lifitseg é corretora autorizada a comercializar as duas; a comparação
             não é ranking nem endosso.
           </p>

@@ -1,12 +1,10 @@
 // Páginas por segmento empresarial (/empresas/mei, /empresas/pme, /empresas/rh). Textos aprovados por Raphael em
 // 18/11/2026 (direcionamento do Claude sobre o do Chief). Anúncio de saúde é sempre empresarial; as páginas não trazem
-// preço (desde 19/12/2026 a página de Jundiaí traz valores de referência, content/precosReferencia.ts), percentual de economia, depoimento ou regra de operadora específica. Regras da ANS conferidas em 18/11/2026
+// preço (desde 19/12/2026 a página de Jundiaí traz valores de referência, lidos do banco do Lifcore), percentual de economia, depoimento ou regra de operadora específica. Regras da ANS conferidas em 18/11/2026
 // (empresário individual, atualizada em 07/10/2026; reajuste de planos coletivos). Conferir de novo ao mudar o texto.
 import type { Duvida } from '@/components/home/DuvidasHome'
 import type { OpcaoObjetivo } from '@/components/forms/FormularioEmpresarial'
-import { PRECOS_REFERENCIA, reais } from '@/content/precosReferencia'
 
-const MENOR_REFERENCIA = reais(Math.min(...PRECOS_REFERENCIA.map((p) => p.porPessoa)))
 
 const ANS_EMPRESARIO_INDIVIDUAL = 'https://www.gov.br/ans/pt-br/assuntos/contratacao-e-troca-de-plano/dicas-de-como-escolher-um-plano-de-saude-1/formas-de-contratacao-de-planos-de-saude-1/planos-coletivos-empresariais-contratados-por-empresario-individual'
 const ANS_CARENCIA = 'https://www.gov.br/ans/pt-br/assuntos/consumidor/carencia'
@@ -214,7 +212,7 @@ export const SEGMENTOS: Record<'mei' | 'pme' | 'rh' | 'jundiai', Segmento> = {
       { q: 'Atendem Várzea Paulista, Campo Limpo, Itupeva e Louveira?', a: 'Sim. Atendemos toda a região de Jundiaí e empresas em todo o Brasil. A cidade de cada pessoa entra na comparação, porque muda a rede e o preço.' },
       { q: 'MEI de Jundiaí pode contratar plano empresarial?', a: 'Pode, depois de seis meses de atividade comprovada. Explicamos quem pode ser incluído e comparamos as opções.', fonte: { rotulo: 'ANS — Empresário individual', url: ANS_EMPRESARIO_INDIVIDUAL } },
       { q: 'Tem carência?', a: 'Com menos de 30 beneficiários, pode haver carência se o contrato previr. Com 30 ou mais, quem entra no prazo previsto fica dispensado. Conferimos o caso.', fonte: { rotulo: 'ANS — Carência', url: ANS_CARENCIA } },
-      { q: 'Quanto custa?', a: `Para 3 pessoas de 30 anos em enfermaria, os valores de tabela começam em ${MENOR_REFERENCIA} por pessoa por mês, conforme a operadora e o produto (veja a tabela nesta página). O valor muda com a idade de cada pessoa, a acomodação e a coparticipação. Com a lista de idades, montamos a comparação da sua empresa.` },
+      { q: 'Quanto custa?', a: 'A tabela desta página mostra, por operadora, o valor a partir de, por pessoa, para 3 pessoas de 30 anos em enfermaria, com os preços atuais das operadoras. O valor muda com a idade de cada pessoa, a acomodação e a coparticipação. Com a lista de idades, montamos a comparação da sua empresa.' },
     ],
     formulario: {
       titulo: 'Peça a comparação',

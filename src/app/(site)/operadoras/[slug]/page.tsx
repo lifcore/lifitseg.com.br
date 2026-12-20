@@ -11,7 +11,8 @@ import { lifcoreApi } from '@/services/lifcoreApi'
 import { faixaIdss, slugDaFicha, type FichaOperadora } from '@/config/fichaOperadora'
 import { OPERADORAS } from '@/config/operadoras'
 import { comparacoesDa } from '@/content/comparacoes'
-import { AVISO_PRECO, PERFIL_REFERENCIA, TABELA_EM, precoDaFicha, reais } from '@/content/precosReferencia'
+import { AVISO_PRECO, PERFIL_REFERENCIA, dataBR, reais } from '@/content/precosReferencia'
+import { precoDaFicha } from '@/services/precosReferencia'
 
 /** Logo local do site para a ficha (public/seguradoras). */
 function logoDaFicha(slug: string): string | null {
@@ -58,7 +59,7 @@ export default async function FichaOperadoraPage({ params }: PageProps) {
   if (!f) notFound()
 
   const logo = logoDaFicha(f.slug)
-  const ref = precoDaFicha(f.slug)
+  const ref = await precoDaFicha(f.slug)
   const comparacoes = comparacoesDa(f.slug)
   const precos = linkWhatsApp(`Olá! Vim pelo site da Lifitseg e quero ver os preços dos planos da ${f.nome}.`)
   const nota = f.idss ? f.idss.nota.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null
@@ -141,9 +142,9 @@ export default async function FichaOperadoraPage({ params }: PageProps) {
                   <Rotulo>Valor de referência</Rotulo>
                   <p className="text-sm text-lifitseg-dark/70">A partir de</p>
                   <p className="text-3xl font-black text-lifitseg-dark">{reais(ref.porPessoa)}</p>
-                  <p className="mt-1 text-sm text-lifitseg-dark/70">por pessoa, por mês · {ref.produto} · coparticipação {ref.coparticipacao.toLowerCase()}{ref.comIof ? ' · com IOF' : ''}</p>
+                  <p className="mt-1 text-sm text-lifitseg-dark/70">por pessoa, por mês · {ref.produto} · {ref.coparticipacao ? `coparticipação ${ref.coparticipacao.toLowerCase()}` : ''}{ref.comIof ? ' · com IOF' : ''}</p>
                   <p className="mt-3 text-xs leading-relaxed text-lifitseg-dark/55">
-                    Perfil: {PERFIL_REFERENCIA.descricao}. Tabela de {TABELA_EM}. {AVISO_PRECO}
+                    Perfil: {PERFIL_REFERENCIA.descricao}. Tabela de {dataBR(ref.tabelaEm)}. {AVISO_PRECO}
                   </p>
                 </div>
               )}

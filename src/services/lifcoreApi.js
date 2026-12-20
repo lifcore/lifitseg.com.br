@@ -197,4 +197,9 @@ export const lifcoreApi = {
   async listarOperadoras() {
     return getFromFunction('listar-referencias-saude', { operadoras: '1' })
   },
+
+  /** Preço de referência (20/12/2026): calculado no Lifcore pelo motor de cotação, das tabelas do banco. */
+  async listarPrecosReferencia() {
+    return getFromFunction('listar-referencias-saude', { precos: '1' })
+  },
 }

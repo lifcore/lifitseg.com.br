@@ -1,15 +1,18 @@
-import { AVISO_PRECO, PERFIL_REFERENCIA, PRECOS_REFERENCIA, TABELA_EM, reais } from '@/content/precosReferencia'
+import { AVISO_PRECO, PERFIL_REFERENCIA, legendaTabelas, reais } from '@/content/precosReferencia'
+import { carregarPrecos } from '@/services/precosReferencia'
 
-// Tabela de preço de referência (página de Jundiaí). Fonte: motor de cotação do Lifcore; ver content/precosReferencia.ts.
-export function TabelaPrecosReferencia() {
-  const itens = [...PRECOS_REFERENCIA].sort((a, b) => a.porPessoa - b.porPessoa)
+// Tabela de preço de referência (página de Jundiaí). Fonte: banco do Lifcore (motor de cotação sobre as tabelas do robô).
+// Sem preço válido no banco, a seção não aparece.
+export async function TabelaPrecosReferencia() {
+  const itens = await carregarPrecos()
+  if (!itens.length) return null
   return (
     <section className="sec papel" aria-labelledby="precos-referencia">
       <div className="wrap">
         <p className="eyebrow claro">Valores de referência</p>
         <h2 id="precos-referencia">Quanto custa em Jundiaí.</h2>
         <p className="pm-nota" style={{ marginBottom: '1.25rem' }}>
-          A partir de, por pessoa, por mês: {PERFIL_REFERENCIA.descricao}. Tabela de {TABELA_EM}.
+          A partir de, por pessoa, por mês: {PERFIL_REFERENCIA.descricao}. {legendaTabelas(itens)}.
         </p>
         <div style={{ overflowX: 'auto' }}>
           <table className="w-full text-left text-sm" style={{ borderCollapse: 'collapse', minWidth: 520 }}>
@@ -28,7 +31,7 @@ export function TabelaPrecosReferencia() {
                     <a href={`/operadoras/${p.slugFicha}`} className="underline underline-offset-2">{p.operadora}</a>
                   </td>
                   <td className="py-3 pr-4">{p.produto}</td>
-                  <td className="py-3 pr-4">{p.coparticipacao}</td>
+                  <td className="py-3 pr-4">{p.coparticipacao ?? '—'}</td>
                   <td className="py-3 text-right font-semibold">{reais(p.porPessoa)}{p.comIof ? '*' : ''}</td>
                 </tr>
               ))}
